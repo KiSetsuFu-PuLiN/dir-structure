@@ -932,7 +932,7 @@ pub type DirChildrenReadAsyncFuture<'a, T, F, Vfs> = Pin<
 #[cfg_attr(docsrs, doc(cfg(feature = "async")))]
 impl<'a, T, F, Vfs: VfsAsync + 'a> ReadFromAsync<'a, Vfs> for DirChildren<T, F, Vfs::Path>
 where
-    T: ReadFromAsync<'a, Vfs> + Send + 'static,
+    T: ReadFromAsync<'a, Vfs> + Send + 'a,
     F: Filter<Vfs::Path> + Send + 'static,
     T::Future: Future<Output = VfsResult<T, Vfs>> + Unpin,
 {
